@@ -24,7 +24,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain (HttpSecurity http){
+    public SecurityFilterChain securityFilterChain (HttpSecurity http) throws Exception {
 //        http.authorizeHttpRequests((request) -> request
 //                .requestMatchers("/**").permitAll()
 //                .anyRequest().authenticated())
@@ -32,6 +32,7 @@ public class SecurityConfig {
 //        return http.build();
 
         http.csrf(csrf -> csrf.disable())
+            .cors(cors -> cors.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(request -> "SECRET".equals(request.getHeader("X-Secret-Key"))).permitAll()
                 .anyRequest().denyAll()
